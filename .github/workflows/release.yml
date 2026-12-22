@@ -1,0 +1,46 @@
+# Builds kitchen-easy-import.zip and publishes a GitHub Release when a version tag (v1.2.3) is pushed.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The tag matches plugin.cfg
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          CFG=$(sed -n 's/^version="\(.*\)"/\1/p' addons/kitchen_easy_import/plugin.cfg)
+          if [ "$TAG" != "$CFG" ]; then
+            echo "::error::The tag is v$TAG but plugin.cfg says version=\"$CFG\". Change one of them so they match."
+            exit 1
+          fi
+
+      - name: Build kitchen-easy-import.zip
+        run: |
+          mkdir -p dist
+          zip -r -X dist/kitchen-easy-import.zip addons/kitchen_easy_import -x '*.import' '*/.DS_Store'
+          unzip -l dist/kitchen-easy-import.zip
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '$0 ~ "^## \\[?"v {f=1; next} f && /^## / {exit} f' CHANGELOG.md > notes.md || true
+          [ -s notes.md ] || echo "Kitchen Easy Import $V" > notes.md
+          printf '\n\nInstall: download **kitchen-easy-import.zip**, unzip it into your Godot project (it makes `addons/kitchen_easy_import/`), then turn it on in Project ▸ Project Settings ▸ Plugins.\n' >> notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRE=""
+          case "$GITHUB_REF_NAME" in *-*) PRE="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/kitchen-easy-import.zip \
+            --title "Kitchen Easy Import ${GITHUB_REF_NAME#v}" --notes-file notes.md $PRE

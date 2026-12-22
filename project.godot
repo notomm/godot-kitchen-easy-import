@@ -1,0 +1,11 @@
+; Test project for Kitchen Easy Import (not part of the add-on download)
+config_version=5
+
+[application]
+
+config/name="Kitchen Easy Import (development)"
+config/features=PackedStringArray("4.3")
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/kitchen_easy_import/plugin.cfg")

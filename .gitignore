@@ -1,0 +1,12 @@
+# Godot
+.godot/
+*.import
+*.tmp
+# made by the tests
+/kitchen/
+/tests/result.txt
+/tests/samples.json
+# releases are built by GitHub Actions
+*.zip
+.DS_Store
+Thumbs.db

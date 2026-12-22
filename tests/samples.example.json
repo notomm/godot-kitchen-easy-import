@@ -1,0 +1,13 @@
+{
+  "programs": {
+    "whisk":    { "exe": "/path/to/kitchen-suite/node_modules/electron/dist/electron", "args": "/path/to/kitchen-suite/apps/whisk/app" },
+    "diffuser": { "exe": "/path/to/kitchen-suite/node_modules/electron/dist/electron", "args": "/path/to/kitchen-suite/apps/diffuser/app" },
+    "spatula":  { "exe": "/path/to/kitchen-suite/node_modules/electron/dist/electron", "args": "/path/to/kitchen-suite/apps/spatula/app" }
+  },
+  "whisk": "/path/to/kitchen-suite/apps/spatula/examples/kit.wsk",
+  "diffuser": "/path/to/Campfire.dfsr",
+  "spatula": "/path/to/Hero.spat",
+  "pan": "/path/to/Monster sounds.pan",
+  "pan_folder": "/path/to/an exported Pan kit folder",
+  "media": ["/path/to/turntable.mp4", "/path/to/smoke_0001.png", "/path/to/smoke_0002.png", "/path/to/smoke_0003.png", "/path/to/smoke_0004.png", "/path/to/poster.png"]
+}
