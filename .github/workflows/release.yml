@@ -1,9 +1,11 @@
-# Builds kitchen-easy-import.zip and publishes a GitHub Release when a version tag (v1.2.3) is pushed.
+# Builds kitchen-easy-import.zip and publishes a GitHub Release.
+# Actions ▸ Release ▸ Run workflow: releases the version in plugin.cfg and makes its tag. Pushing a version tag (v1.2.3) does the same.
 name: Release
 
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,14 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: The tag matches plugin.cfg
+      - name: Read the version
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
           CFG=$(sed -n 's/^version="\(.*\)"/\1/p' addons/kitchen_easy_import/plugin.cfg)
-          if [ "$TAG" != "$CFG" ]; then
-            echo "::error::The tag is v$TAG but plugin.cfg says version=\"$CFG\". Change one of them so they match."
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME#v}" != "$CFG" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but plugin.cfg says version=\"$CFG\". Change one of them so they match."
             exit 1
           fi
+          echo "V=$CFG" >> "$GITHUB_ENV"
 
       - name: Build kitchen-easy-import.zip
         run: |
@@ -31,7 +33,6 @@ jobs:
 
       - name: Release notes from CHANGELOG.md
         run: |
-          V="${GITHUB_REF_NAME#v}"
           awk -v v="$V" '$0 ~ "^## \\[?"v {f=1; next} f && /^## / {exit} f' CHANGELOG.md > notes.md || true
           [ -s notes.md ] || echo "Kitchen Easy Import $V" > notes.md
           printf '\n\nInstall: download **kitchen-easy-import.zip**, unzip it into your Godot project (it makes `addons/kitchen_easy_import/`), then turn it on in Project ▸ Project Settings ▸ Plugins.\n' >> notes.md
@@ -40,7 +41,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view "v$V" > /dev/null 2>&1; then echo "::error::Version $V is already released. Raise it in plugin.cfg first."; exit 1; fi
           PRE=""
-          case "$GITHUB_REF_NAME" in *-*) PRE="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" dist/kitchen-easy-import.zip \
-            --title "Kitchen Easy Import ${GITHUB_REF_NAME#v}" --notes-file notes.md $PRE
+          case "$V" in *-*) PRE="--prerelease" ;; esac
+          gh release create "v$V" dist/kitchen-easy-import.zip --target "$GITHUB_SHA" \
+            --title "Kitchen Easy Import $V" --notes-file notes.md $PRE
