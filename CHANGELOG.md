@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Ladle: each artboard of a .ladl project becomes a scene with its animations, working buttons, shaders, puppet warps, sprite sheets and 3D views. Pictures, fonts and 3D models that several artboards use come in once.
+
 ## [1.0.0-beta.1]
 
 The first version.
