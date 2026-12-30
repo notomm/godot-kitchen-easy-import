@@ -10,7 +10,7 @@ const Dialog := preload("ui/kei_dialog.gd")
 
 enum { IMPORT_FILES, IMPORT_KIT_FOLDER, REIMPORT, RELINK, PROGRAMS }
 const MENU := "Kitchen Easy Import"
-const FILTERS := ["*.wsk ; Whisk collections", "*.dfsr ; Diffuser projects", "*.spat ; Spatula projects", "*.pan ; Pan projects",
+const FILTERS := ["*.wsk ; Whisk collections", "*.dfsr ; Diffuser projects", "*.spat ; Spatula projects", "*.ladl ; Ladle projects", "*.pan ; Pan projects",
 	"*.ogv, *.mp4, *.webm, *.mov, *.mkv ; Rendered videos", "*.png, *.jpg, *.jpeg, *.webp, *.exr ; Rendered pictures"]
 
 var menu: PopupMenu
@@ -59,7 +59,7 @@ func _pick(mode: int) -> void:
 	fd.access = EditorFileDialog.ACCESS_FILESYSTEM
 	fd.title = "Import a Pan kit folder" if mode == EditorFileDialog.FILE_MODE_OPEN_DIR else "Import Kitchen files"
 	if mode != EditorFileDialog.FILE_MODE_OPEN_DIR:
-		fd.add_filter("*.wsk, *.dfsr, *.spat, *.pan, *.ogv, *.mp4, *.webm, *.mov, *.mkv, *.png, *.jpg, *.jpeg, *.webp, *.exr", "All Kitchen files")
+		fd.add_filter("*.wsk, *.dfsr, *.spat, *.ladl, *.pan, *.ogv, *.mp4, *.webm, *.mov, *.mkv, *.png, *.jpg, *.jpeg, *.webp, *.exr", "All Kitchen files")
 		for f in FILTERS:
 			fd.add_filter(f.get_slice(" ; ", 0), f.get_slice(" ; ", 1))
 	fd.files_selected.connect(func(p): _enqueue(Array(p)); fd.queue_free())

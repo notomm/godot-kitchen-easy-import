@@ -22,7 +22,7 @@ func setup(info: Dictionary, defaults: Dictionary, files: Array) -> void:
 	var head := Label.new()
 	head.text = "%s\n%s" % [files[0].get_file() if files.size() == 1 else "%d files" % files.size(), info.get("summary", "")]
 	box.add_child(head)
-	if prog in ["whisk", "diffuser", "spatula"]:
+	if prog in ["whisk", "diffuser", "spatula", "ladle"]:
 		var p := Programs.find(prog)
 		var note := Label.new()
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

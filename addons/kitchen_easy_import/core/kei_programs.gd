@@ -5,8 +5,8 @@ extends RefCounted
 ## Editor Settings ▸ Kitchen Easy Import ▸ Programs can point to a program by hand (and add command-line arguments).
 
 const Files := preload("kei_files.gd")
-const IDS := ["whisk", "diffuser", "spatula", "pan"]
-const NAMES := {"whisk": "Whisk", "diffuser": "Diffuser", "spatula": "Spatula", "pan": "Pan"}
+const IDS := ["whisk", "diffuser", "spatula", "ladle", "pan"]
+const NAMES := {"whisk": "Whisk", "diffuser": "Diffuser", "spatula": "Spatula", "ladle": "Ladle", "pan": "Pan"}
 const SETTING := "kitchen_easy_import/programs/"
 
 

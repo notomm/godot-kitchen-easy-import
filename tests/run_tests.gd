@@ -125,8 +125,31 @@ func run(_plugin) -> int:
 	check(sf is SpriteFrames and sf.get_frame_count("default") == 4, "SpriteFrames with 4 frames")
 	check(exists(mdest.path_join("pictures/poster.png")), "single picture")
 
+	if s.has("ladle"):
+		print("\n== Ladle")
+		inf = Import.describe([s.ladle])
+		check(inf.get("program") == "ladle", "reads the project: " + str(inf.get("summary")))
+		r = await _import([s.ladle], inf)
+		check(r.ok and r.items.size() == inf.pieces.size(), "every artboard is a scene: %s %s" % [r.get("error", ""), r.get("warnings", [])])
+		for id in r.get("items", []):
+			var it: Dictionary = Files.read_json("res://kitchen/.kitchen_registry.json", {}).items[id]
+			var ui: Node = load(it.main).instantiate() if exists(it.main) else null
+			check(ui is Control and it.files.all(func(f): return exists(f)), "%s opens, with its %d file(s)" % [it.main, it.files.size()])
+			if ui == null:
+				continue
+			var player: AnimationPlayer = ui.get_node_or_null("AnimationPlayer")
+			for a in it.get("animations", []):
+				check(player != null and player.get_animation_list().size() > 0, "animation " + str(a))
+			for v in ui.find_children("*", "SubViewport", true, false):
+				if v.own_world_3d:
+					check(v.find_children("*", "Camera3D", true, false).size() == 1 and v.find_children("*", "MeshInstance3D", true, false).size() > 0, "3D view with its camera and models")
+			ui.free()
+		var made: int = r.created.size()
+		r = await _import([s.ladle], inf)
+		check(r.ok and r.created.size() == 0, "a second import changes nothing (%d of %d)" % [r.created.size(), made])
+
 	print("\n== Dialogs")
-	for paths in [[s.whisk], [s.diffuser], [s.spatula], [s.pan], [s.pan_folder], s.media]:
+	for paths in [[s.whisk], [s.diffuser], [s.spatula], [s.pan], [s.pan_folder], s.media] + ([[s.ladle]] if s.has("ladle") else []):
 		var di := Import.describe(paths)
 		var dlg = preload("res://addons/kitchen_easy_import/ui/kei_dialog.gd").new()
 		dlg.setup(di, Import.defaults(di.options), paths)

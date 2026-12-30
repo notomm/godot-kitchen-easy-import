@@ -8,6 +8,7 @@ const IMPORTERS := {
 	"whisk": preload("../importers/kei_whisk.gd"),
 	"diffuser": preload("../importers/kei_diffuser.gd"),
 	"spatula": preload("../importers/kei_spatula.gd"),
+	"ladle": preload("../importers/kei_ladle.gd"),
 	"pan": preload("../importers/kei_pan.gd"),
 	"media": preload("../importers/kei_media.gd"),
 }
