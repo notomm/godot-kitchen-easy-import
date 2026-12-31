@@ -22,9 +22,7 @@ A Godot 4 editor plug-in that brings [Kitchen Suite](https://github.com/notomm/k
 
 ## Install
 
-**From the Asset Library:** in Godot, open the **AssetLib** tab, search for *Kitchen Easy Import*, download it and install.
-
-**From a release:** download `kitchen-easy-import.zip` from [Releases](https://github.com/notomm/godot-kitchen-easy-import/releases) and unzip it into your project, so you have `addons/kitchen_easy_import/`.
+Download `kitchen-easy-import.zip` from [Releases](https://github.com/notomm/godot-kitchen-easy-import/releases) and unzip it into your project, so you have `addons/kitchen_easy_import/`.
 
 Then turn it on: **Project ▸ Project Settings ▸ Plugins ▸ Kitchen Easy Import ▸ Enable**.
 
