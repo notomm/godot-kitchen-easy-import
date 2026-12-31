@@ -31,9 +31,9 @@ jobs:
           zip -r -X dist/kitchen-easy-import.zip addons/kitchen_easy_import -x '*.import' '*/.DS_Store'
           unzip -l dist/kitchen-easy-import.zip
 
-      - name: Release notes from CHANGELOG.md
+      - name: Release notes from .github/CHANGELOG.md
         run: |
-          awk -v v="$V" '$0 ~ "^## \\[?"v {f=1; next} f && /^## / {exit} f' CHANGELOG.md > notes.md || true
+          awk -v v="$V" '$0 ~ "^## \\[?"v {f=1; next} f && /^## / {exit} f' .github/CHANGELOG.md > notes.md || true
           [ -s notes.md ] || echo "Kitchen Easy Import $V" > notes.md
           printf '\n\nInstall: download **kitchen-easy-import.zip**, unzip it into your Godot project (it makes `addons/kitchen_easy_import/`), then turn it on in Project ▸ Project Settings ▸ Plugins.\n' >> notes.md
 

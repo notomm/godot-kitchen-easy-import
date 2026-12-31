@@ -60,7 +60,7 @@ Whisk, Diffuser, Spatula and Ladle have a hidden *export job* mode: `--kitchen-e
 
 `project.godot` in this repository is a small test project with the plug-in turned on. `tests/run.sh` imports real Kitchen files with the plug-in and checks the results (see the comments in it). These files aren't part of the download.
 
-Releases: put the new version in `addons/kitchen_easy_import/plugin.cfg` and in `CHANGELOG.md`, commit, and push a tag with the same version (`v1.0.0`). GitHub Actions builds `kitchen-easy-import.zip` and publishes the release.
+Releases: put the new version in `addons/kitchen_easy_import/plugin.cfg` and in `.github/CHANGELOG.md`, commit, and push a tag with the same version (`v1.0.0`). GitHub Actions builds `kitchen-easy-import.zip` and publishes the release.
 
 ## License
 
