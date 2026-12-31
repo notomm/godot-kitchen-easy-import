@@ -3,7 +3,7 @@
 *.png binary
 *.svg text eol=lf
 
-# The Godot Asset Library downloads the repository as a zip: only addons/ goes to users
+# In a zip of the repository only addons/ goes to users
 /.github          export-ignore
 /tests            export-ignore
 /project.godot    export-ignore
